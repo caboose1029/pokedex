@@ -9,6 +9,12 @@ import (
 
 func startRepl() {
 	reader := bufio.NewScanner(os.Stdin)
+	cfg := config{
+		mapURLF:    "https://pokeapi.co/api/v2/location-area/",
+		mapURLB:    "https://pokeapi.co/api/v2/location-area/",
+		commandMap: getCommands(),
+	}
+
 	for {
 		fmt.Print("Pokedex > ")
 		reader.Scan()
@@ -22,7 +28,7 @@ func startRepl() {
 
 		command, exists := getCommands()[commandName]
 		if exists {
-			err := command.callback()
+			err := command.callback(&cfg)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -40,10 +46,15 @@ func cleanInput(text string) []string {
 	return words
 }
 
+type config struct {
+	mapURLF, mapURLB string
+	commandMap       map[string]cliCommand
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -57,6 +68,16 @@ func getCommands() map[string]cliCommand {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    commandHelp,
+		},
+		"map": {
+			name:        "map",
+			description: "Displays the next 20 locations of the map",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Displays the last 20 locations of the map",
+			callback:    commandMapB,
 		},
 	}
 }
