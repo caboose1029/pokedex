@@ -10,6 +10,7 @@ func main() {
 
 	cfg := &config{
 		pokeapiClient: pokeClient,
+		caughtPokemon: map[string]pokeapi.Pokemon{},
 	}
 
 	startRepl(cfg)
