@@ -96,5 +96,10 @@ func getCommands() map[string]cliCommand {
 			description: "Displays the last 20 locations of the map",
 			callback:    commandMapb,
 		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "See all the pokemon you've caught",
+			callback:    commandPokedex,
+		},
 	}
 }
